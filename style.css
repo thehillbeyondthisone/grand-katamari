@@ -215,6 +215,7 @@ footer.paper{padding:80px var(--gut) 50px}
   td,th{padding-right:6px;font-size:15px}
 }
 @media(max-height:720px) and (min-width:721px){.pitch{padding:20px 30px}.pitch .row{margin-top:14px}}
+@media(max-width:720px) and (max-height:720px){#tallyTop{display:none}.tally{padding-top:64px}.tally>img{width:120px;top:-60px}.tally .row{gap:10px;margin-top:12px}}
 @media(max-height:620px){.tally{padding-top:70px;scale:.82}.tally>img{width:140px;top:-66px}.how{top:8%}}
-@media(max-height:500px){.bloom{scale:.6;transform-origin:0 0}.playing .slip{display:none}.clock{left:auto;right:16px;margin:0}.playing .toast{scale:.7;transform-origin:50% 100%;bottom:10px}}
+@media(max-height:500px){#tallyBest,#tallyTop{display:none}.tally{padding:56px 30px 20px;translate:-50% -45%}.tally>img{width:110px;top:-54px}.tally h2{font-size:40px}.tally .row{margin-top:10px}.bloom{scale:.6;transform-origin:0 0}.playing .slip{display:none}.clock{left:auto;right:16px;margin:0}.playing .toast{scale:.7;transform-origin:50% 100%;bottom:10px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.parade img{left:calc(var(--n)*10%)}html{scroll-behavior:auto}}
