@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Katamari</title>
-<meta name="description" content="Download Grand Katamari v0.11.1 for GTA VI Story Mode. Roll up street finds, passengers and parked cars across Leonida. Choose from 32 stars or play Free Roll.">
+<meta name="description" content="Download Grand Katamari v0.12.0 for GTA VI Story Mode. Roll up street finds, passengers and parked cars across Leonida. Light seven stars or explore at your own pace in Free Roll.">
 <meta name="theme-color" content="#7fdccb">
 <link rel="canonical" href="https://thehillbeyondthisone.github.io/grand-katamari/">
 <meta property="og:type" content="website">
@@ -38,7 +38,7 @@
 
 <header>
   <nav aria-label="Page">
-    <a href="#video">Video</a><a href="#shots">Screenshots</a><a href="#stars">Stars</a><a href="#get">Get it</a>
+    <a href="#video">Video</a><a href="#first-roll">First roll</a><a href="#stars">Stars</a><a href="#get">Get it</a>
   </nav>
   <button id="sound" type="button" aria-pressed="false" aria-label="Sound effects"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8h6l8 7V5l-8 7z"/><path class="on" d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17"/><path class="off" d="M22.500 12l7 8m0-8l-7 8"/></svg></button>
   <button class="go small" type="button" data-play data-edge="ripple 24 2.500 22"><span>Play</span></button>
@@ -76,60 +76,13 @@
       <svg class="horns" viewBox="0 0 300 110" aria-hidden="true"><path d="M150 112L62 14M150 112L246 22"/><circle cx="62" cy="14" r="12"/><circle cx="246" cy="22" r="12"/></svg>
       <div class="tv" data-edge="ripple 46 4 60">
         <div class="tube" data-edge="ripple 40 3 40"><div class="pic" id="tube"></div></div>
-        <p class="plate"><b>KCTV</b><span>Your finds, passengers and parked cars, as they happen</span></p>
+        <p class="plate"><b>KCTV</b><span>Combo Comet · Recorded in v0.11.1 before the goals changed</span></p>
       </div>
       <i class="feet" aria-hidden="true"></i>
     </div>
   </section>
 
-  <div class="runway long" data-d="1.7 9.5"></div>
-
-  <section class="paper cream" id="shots" data-d="10 13">
-    <div class="wrap">
-      <h2>Postcards from the pile</h2>
-      <p class="lead">One ball, several parking lots.</p>
-      <ul class="line" id="wall"></ul>
-    </div>
-  </section>
-
-  <div class="runway long" data-d="14 420" data-turn="-.3"></div>
-
-  <section class="side" id="more" data-d="460 900" data-x=".42" data-y="-.12" data-turn=".7">
-    <div class="bill" data-edge="receipt">
-      <h2>KATAMARI MART</h2>
-      <p class="sub">Grand Katamari · v0.11.1</p>
-      <ul>
-        <li style="--i:34"><b>Stars to light</b><em>32</em><span>Eight charts, four stars each. All 32 have gold times. Only eight have deadlines.</span></li>
-        <li style="--i:3"><b>Street item types</b><em>416</em><span>Trails draw from 1,193 possible GTA models. All seven versions of Sprunk count as one kind.</span></li>
-        <li style="--i:20"><b>Districts</b><em>6</em><span>Sun Beach, Metro, Backyards, Dockworks, Departures and Glades. Leave the trail on Auto to mix them.</span></li>
-        <li style="--i:36"><b>District souvenirs</b><em>216</em><span>Pocket Coast has 36 per district, from cowrie shells to garden gnomes.</span></li>
-        <li style="--i:26"><b>Landmarks</b><em>200</em><span>Model Coast has 20 size bands with 10 landmarks each, from buses to spiral galaxies.</span></li>
-        <li style="--i:21"><b>Album entries</b><em>504</em><span>216 souvenirs, 200 landmarks, 24 everyday finds, 32 star trophies, 24 district awards and 8 secrets.</span></li>
-        <li style="--i:33"><b>Saved planets</b><em>1 per roll</em><span>Finish a regular roll with at least one find. Press P on the chart to visit your haul, then Enter to land.</span></li>
-        <li style="--i:9"><b>Rolling tracks</b><em>8 slots</em><span>Add your own 01.wav through 08.wav in plugins/KLB/Music. Intro.wav plays on the chart.</span></li>
-      </ul>
-      <p class="sum">STREET LIMIT <b>16 m</b></p>
-      <p class="sum">MODEL COAST LIMIT <b>16,000 km</b></p>
-      <p class="sub">No returns. The palm trees are attached now.</p>
-    </div>
-  </section>
-
-  <section class="paper night" id="stars" data-d="1000 2600">
-    <div class="wrap">
-      <h2>32 stars are missing</h2>
-      <p class="lead">King Sol sneezed. Pick a star to see what he wants back in the sky. Start with any of the four on Low Tide.</p>
-      <div class="sky" id="sky"><svg aria-hidden="true"></svg></div>
-      <div class="wish" id="wish" data-edge="cloud 40" aria-live="polite">
-        <span class="star" id="wishStar" aria-hidden="true"></span>
-        <div><h3 id="wishName"></h3><p class="goal" id="wishGoal"></p><p class="time" id="wishTime"></p></div>
-        <blockquote><img src="art/king-1.webp" width="720" height="720" alt="King Sol says" loading="lazy"><p id="wishSays"></p></blockquote>
-      </div>
-    </div>
-  </section>
-
-  <div class="runway long" data-d="3000 40000"></div>
-
-  <section class="paper cream" id="get" data-d="50000 90000">
+  <section class="paper cream" id="first-roll" data-d="1.7 13">
     <div class="wrap two">
       <div class="first-roll">
         <h2>Your first roll</h2>
@@ -139,24 +92,24 @@
           <li><b>Find some open pavement.</b> In free roam, get out of the car. Open the phone (<kbd>N</kbd> in iFruit Play) and choose <b>Grand Katamari</b>, the sun in sunglasses. Full grid? Press Down on the bottom row.</li>
           <li><b>Answer King Sol.</b> Choose <b>Let’s roll!</b> with <kbd>Enter</kbd> or controller <b>A</b>. The phone closes itself. For a shortcut, press <kbd>F1</kbd> with the phone and menus closed.</li>
           <li><b>Pick Pico Star.</b> On the Low Tide chart, use <kbd>A</kbd> / <kbd>D</kbd> or the D-pad. Leave the trail on <b>Auto</b> and press <kbd>Enter</kbd> or controller <b>A</b> to start.</li>
-          <li><b>Grow to 3.60 m.</b> Roll with WASD or the left stick. Try cups first, bags and coolers at 90 cm, then furniture at 1.85 m. The flower shows your size. Pico Star has no deadline. Reach 3.60 m in 32 seconds or less for gold.</li>
+          <li><b>Grow to 1.85 m.</b> Steer with WASD or the left stick. Line up a few small finds and dash through them with <kbd>Space</kbd> or controller <b>A</b>. Watch the flower in the top left for your size. Take as long as you like, or finish in 30 seconds for gold.</li>
         </ol>
         <h3>Your first car</h3>
-        <p>At 3.60 m, look for the <b>PARKED</b> sign and aim for an empty car with the engine off. The first one gets a banner. Every car counts on the receipt, which shows your last five finds in the top right.</p>
+        <p>Keep rolling after you earn Pico Star. At <b>3.60 m</b>, follow the <b>PARKED</b> sign to an empty car with the engine off. Aim for the side. Check the receipt in the top right to see what stuck.</p>
         <h3>Back on the chart</h3>
-        <p>Press <kbd>Backspace</kbd> or <b>View</b> to return to the chart. Open the album with <kbd>C</kbd> or <b>X</b>. To visit the planet you just made, press <kbd>P</kbd> or click the left stick, then press <kbd>Enter</kbd> or <b>A</b> to land.</p>
+        <p>After a clear, press <kbd>Backspace</kbd> or <b>View</b> to return to the chart. If you leave early, choose <b>Star Chart</b> when King Sol asks. Open the album with <kbd>C</kbd> or <b>X</b>. To visit the planet you just made, press <kbd>P</kbd> or click the left stick, then press <kbd>Enter</kbd> or <b>A</b> to land.</p>
         <p>Try a new trail with <kbd>B</kbd> or controller <b>Y</b>. For a 10 cm start in Pocket Coast, press <kbd>V</kbd> or click the right stick, then confirm.</p>
-        <p class="care"><b>Press <kbd>F1</kbd> to exit</b> before saving, switching characters or starting a mission. GTA keeps running behind the menus. Check the street before you save in case a borrowed object hasn’t returned.</p>
+        <p class="care"><b>Exit before saving, switching characters or starting a mission.</b> Press <kbd>F1</kbd> or controller <b>B</b> on the chart, then choose <b>Yes, leave</b>. GTA keeps running behind the menus. Check the street before you save in case a borrowed object hasn’t returned.</p>
       </div>
-      <div class="ticket" data-edge="cloud 40">
-          <h3>Grand Katamari v0.11.1</h3>
+      <div id="get" class="ticket" data-edge="cloud 40">
+          <h3>Grand Katamari v0.12.0</h3>
           <ul>
             <li>GTA VI <b>1.0.2.1</b> on Windows x64</li>
             <li><a href="https://github.com/letilav0/VISE/releases/tag/v0.9.10">VISE</a> <b>0.9.9 or 0.9.10</b> with Luau and the DX12 overlay</li>
             <li>Offline Story Mode, on foot in free roam</li>
           </ul>
           <p id="download"></p>
-          <a class="release" href="https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.11.1">Release notes and checksum</a>
+          <a class="release" href="https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.12.0">Release notes and checksum</a>
       </div>
       <div class="controls">
         <h3>During a roll</h3>
@@ -173,8 +126,8 @@
             <tr><th scope="row">Hide the display</th><td><kbd>H</kbd></td><td>D-pad down</td></tr>
             <tr><th scope="row">Open Roll Lab</th><td><kbd>K</kbd></td><td>RT</td></tr>
             <tr><th scope="row">Restart</th><td><kbd>R</kbd></td><td>Y</td></tr>
-            <tr><th scope="row">Back to chart</th><td><kbd>Backspace</kbd></td><td>View</td></tr>
-            <tr><th scope="row">Exit to GTA</th><td><kbd>F1</kbd></td><td>B on chart</td></tr>
+            <tr><th scope="row">Leave a roll</th><td><kbd>Backspace</kbd></td><td>View</td></tr>
+            <tr><th scope="row">Exit to GTA</th><td><kbd>F1</kbd>, then Enter</td><td>B on chart, then A</td></tr>
           </tbody>
         </table>
         <p><b>Takeoff</b> opens Model Coast once you’ve finished any required street goals. Pocket Coast takes you there automatically at 6 m.</p>
@@ -185,7 +138,39 @@
     </div>
   </section>
 
-  <div class="runway" data-d="120000 5000000"></div>
+  <div class="runway long" data-d="14 420" data-turn="-.3"></div>
+
+  <section class="side" id="more" data-d="460 900" data-x=".42" data-y="-.12" data-turn=".7">
+    <div class="bill" data-edge="receipt">
+      <h2>KATAMARI MART</h2>
+      <p class="sub">What can I roll up?</p>
+      <ul>
+        <li style="--i:0"><b>Cups and cans</b><em>44 cm</em><span>Follow the small items on open pavement.</span></li>
+        <li style="--i:6"><b>Bags and coolers</b><em>90 cm</em><span>Circle back for items you bounced off earlier.</span></li>
+        <li style="--i:19"><b>Furniture</b><em>1.85 m</em><span>Pico Star lights up at this size. Try a chair or table.</span></li>
+        <li style="--i:22"><b>Passengers</b><em>2.40 m</em><span>Roll alongside walkers on a busy sidewalk.</span></li>
+        <li style="--i:23"><b>Parked cars</b><em>3.60 m</em><span>Follow the PARKED sign to empty cars with the engine off.</span></li>
+        <li style="--i:25"><b>Longer vehicles</b><em>6 m</em><span>Try parked vans. Come back for bigger trucks at 10 m.</span></li>
+      </ul>
+      <p class="sum">Street size limit <b>16 m</b></p>
+      <p class="sub">To keep growing, press <kbd>V</kbd> or D-pad up for Model Coast. Takeoff opens at 6 m after any required street goals.</p>
+    </div>
+  </section>
+
+  <section class="paper night" id="stars" data-d="1000 2600">
+    <div class="wrap">
+      <h2>Seven stars to light</h2>
+      <p class="lead">Start with any star on Low Tide. Switch charts with <kbd>Q</kbd> / <kbd>E</kbd> or <b>LB</b> / <b>RB</b>. Pick a star below to see its goal and gold time.</p>
+      <div class="sky" id="sky"><svg aria-hidden="true"></svg></div>
+      <div class="wish" id="wish" data-edge="cloud 40" aria-live="polite">
+        <span class="star" id="wishStar" aria-hidden="true"></span>
+        <div><h3 id="wishName"></h3><p class="goal" id="wishGoal"></p><p id="wishTip"></p><p class="time" id="wishTime"></p><p id="wishUnlock"></p></div>
+        <blockquote><img src="art/king-1.webp" width="720" height="720" alt="King Sol says" loading="lazy"><p id="wishSays"></p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <div class="runway long" data-d="3000 5000000"></div>
 
   <section class="end" id="end" data-d="7000000 12000000" data-y="-.36" data-zoom="1.1">
     <div class="note" data-edge="cloud 44">
@@ -220,7 +205,6 @@
     <div class="row"><button class="go" id="again" type="button" data-edge="ripple 30 3 28"><span>Roll again</span></button><button class="go alt" id="leave" type="button" data-edge="ripple 30 3 28"><span>Back to the page</span></button></div>
   </div>
 </div>
-<dialog id="big"><button type="button" aria-label="Close" data-edge="ripple 24 2.500 22"><span>Close</span></button><img alt=""><p></p></dialog>
 <noscript><style>.hud,.runway,#toy,#toast{display:none}</style></noscript>
 </body>
 </html>

@@ -1,11 +1,11 @@
 import { Stage, TAU, clamp, mix, smooth, sizeText } from './gl.js';
 import { drawScroll, Toy, trail, taken, sizeAt, spotOf, honk, home, letterAt, letterFly } from './world.js';
 import { edges, sheets, Rainbow, Blossom } from './paper.js';
-import { STARS, CHARTS, BANDS } from './stars.js';
+import { CHARTS, BANDS } from './stars.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-const calm = matchMedia('(prefers-reduced-motion: reduce)'), media = window.MEDIA || { shots: [] };
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), media = window.MEDIA;
 const NS = 'http://www.w3.org/2000/svg';
 const cell = (e, i) => { e.style.setProperty('--c', i % 8); e.style.setProperty('--r', i >> 3); return e; };
 const goods = (e, i) => { e.style.backgroundPosition = `${i % 8 / 7 * 100}% ${(i >> 3) / 4 * 100}%`; return e; };
@@ -18,57 +18,78 @@ const letters = $$('#title i');
 $$('.bill li').forEach(li => { const i = +li.style.getPropertyValue('--i'); li.style.setProperty('--p', `${i % 8 / 7 * 100}% ${(i >> 3) / 4 * 100}%`); });
 for (let i = 0; i < 10; i++) { const m = make('img', { src: `art/${i % 2 ? 'rice' : 'radish'}.webp`, alt: '' }); m.style.setProperty('--n', i); $('.parade').append(m); }
 
-const hill = (y, amp) => { // a rainbow hill for the placeholders
-  const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 160 50'); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true');
-  ['#f2503b', '#ff9a2e', '#ffe04a', '#fff5d8', '#3d8fe0', '#8a5bd6', '#a6e35f', '#3f9f48'].forEach((c, i) => { const p = document.createElementNS(NS, 'path'), q = y + i * 3.6 + (i > 6 ? 1.5 : 0); p.setAttribute('d', `M-2 ${q + amp}Q80 ${q - amp} 162 ${q + amp}V60H-2Z`); p.setAttribute('fill', c); s.append(p); });
-  return s;
-};
-const put = (e, l, t, w, r = 0) => { Object.assign(e.style, { left: l + '%', top: t + '%', width: w + '%', rotate: r + 'deg' }); return e; };
-const starling = i => cell(make('span', { className: 'star' }), i), pic = n => make('img', { src: `art/${n}.webp`, alt: '' });
-{
-  const tube = $('#tube'), id = (media.video || '').match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/)?.[1];
-  if (id) {
-    const b = make('button', { className: 'playbtn', type: 'button', ariaLabel: 'Play the gameplay video' });
-    b.onclick = () => { const f = make('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, title: 'Grand Katamari gameplay video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true }); tube.replaceChildren(f); f.focus(); };
-    tube.append(make('img', { src: media.poster || `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, alt: '', loading: 'lazy' }), b);
-  } else if (media.video) {
-    tube.append(make('video', { src: media.video, poster: media.poster || '', controls: true, playsInline: true, preload: media.poster ? 'none' : 'metadata' }));
-  } else {
-    tube.append(make('div', { className: 'soon' }, hill(9, 7), put(starling(0), 4, 9, 14, -8), put(starling(3), 82, 7, 14, 8), put(pic('rice'), 22, 58, 8), put(pic('radish'), 70, 54, 7.5), make('strong', { textContent: 'Gameplay video' }), make('em', { textContent: 'Coming soon' })));
-  }
-  const looks = [['#7fdccb', '#a6ecd8', 0, 'rice'], ['#8fd6f2', '#b9e8f8', 3, 'radish'], ['#ffbf86', '#ffd19f', 18, 'cloud'], ['#ffe04a', '#ffea85', 0, 'king-1'], ['#f5749a', '#fb8daa', 5, 'radish'], ['#4a2f86', '#573a98', 9, 'rice']];
-  media.shots.forEach((s, i) => {
-    const li = make('li'); li.style.setProperty('--n', i); let box;
-    if (s.src) { box = make('button', { className: 'shot', type: 'button', ariaLabel: `Enlarge: ${s.caption || s.alt}` }, make('div', { className: 'pic' }, make('img', { src: s.src, alt: s.alt || s.caption || '', loading: 'lazy' }))); box.onclick = () => { const d = $('#big'); d.querySelector('img').src = s.src; d.querySelector('img').alt = s.alt || ''; d.querySelector('p').textContent = s.caption || ''; d.showModal(); }; }
-    else {
-      const [a, b, k, who] = looks[i % looks.length], bg = make('div', { className: 'blank' }); bg.style.setProperty('--a', a); bg.style.setProperty('--b', b);
-      bg.append(hill(16, 6)); const king = who.startsWith('king');
-      if (!king) bg.append(put(starling(k), 12 + i * 7 % 20, 12, 27, i % 2 ? 6 : -6)); bg.append(king ? put(pic(who), 31, 5, 38) : put(pic(who), 62 - i * 3, who === 'cloud' ? 12 : 30, who === 'cloud' ? 26 : 14), make('span', { className: 'tag', textContent: 'Screenshot coming soon' }));
-      box = make('div', { className: 'shot empty' }, make('div', { className: 'pic' }, bg));
-    }
-    box.dataset.edge = 'ripple 34 3 26'; li.append(make('img', { className: 'hand', src: 'art/hand.webp', alt: '' }), box, make('p', { textContent: s.caption || '' })); $('#wall').append(li);
-  });
-  $('#big button').onclick = () => $('#big').close(); $('#big').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
-  const go = media.download ? make('a', { className: 'go', href: media.download }) : make('span', { className: 'go wait' }); go.dataset.edge = 'ripple 30 3 28'; go.append(make('span', { textContent: media.download ? 'Download ZIP' : 'Download coming soon' })); $('#download').append(go);
-}
-
-/* ---------- the 32 stars ---------- */
-const sky = $('#sky'), pins = [];
-CHARTS.forEach((name, c) => {
-  const col = make('div', { className: 'chart', role: 'group', ariaLabel: name }, make('h3', { textContent: name }));
-  for (let r = 0; r < 4; r++) { const i = c * 4 + r, b = make('button', { type: 'button', ariaLabel: STARS[i][0] }, starling(i)); b.style.setProperty('--o', [0, 14, -12, 8, -6, 12, -14, 4][(i * 3 + c) % 8]); b.onclick = () => wish(i); pins.push(b); col.append(b); }
-  sky.append(col);
+const video = make('video', {
+  src: media.video, controls: true, playsInline: true, preload: 'metadata',
+  ariaLabel: 'Grand Katamari gameplay, from the phone launch to rolling up parked cars'
 });
-const clock = s => s < 100 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 60 ? s % 60 + ' s' : ''}`.trim();
+$('#tube').append(video);
+const download = make('a', { className: 'go', href: media.download }, make('span', { textContent: 'Download ZIP' }));
+download.dataset.edge = 'ripple 30 3 28';
+$('#download').append(download);
+
+/* ---------- the star atlas ---------- */
+const sky = $('#sky'), pins = [], stars = CHARTS.flatMap(chart => chart.stars);
+for (const chart of CHARTS) {
+  const row = make('div', { className: 'chart', role: 'group', ariaLabel: chart.name },
+    make('h3', { textContent: chart.name }));
+  for (const star of chart.stars) {
+    const i = pins.length;
+    const b = make('button', { type: 'button', ariaLabel: star.name, title: star.name },
+      cell(make('span', { className: 'star' }), star.cell));
+    b.setAttribute('aria-controls', 'wish');
+    b.onclick = () => wish(i);
+    pins.push(b);
+    row.append(b);
+  }
+  sky.append(row);
+}
+const clock = seconds => seconds < 100 ? seconds + ' seconds' :
+  Math.floor(seconds / 60) + ' min' + (seconds % 60 ? ' ' + seconds % 60 + ' s' : '');
 function wish(i) {
-  const [name, goal, gold, limit, says] = STARS[i];
-  pins.forEach((p, k) => p.setAttribute('aria-pressed', k === i)); cell($('#wishStar'), i);
-  $('#wishName').textContent = name; $('#wishGoal').textContent = goal; $('#wishTime').textContent = `Gold in ${clock(gold)} or less · ` + (limit ? `${clock(limit)} limit` : 'No time limit'); $('#wishSays').textContent = says;
+  const star = stars[i];
+  pins.forEach((p, k) => p.setAttribute('aria-pressed', k === i));
+  cell($('#wishStar'), star.cell);
+  $('#wishName').textContent = star.name;
+  $('#wishGoal').textContent = star.goal;
+  $('#wishTip').textContent = star.tip;
+  $('#wishTime').textContent = 'Gold in ' + clock(star.gold) + ' or less · ' +
+    (star.limit ? clock(star.limit) + ' limit' : 'No time limit');
+  $('#wishUnlock').textContent = star.need ? 'Unlocks after ' + star.need + ' different stars.' : 'Available from the start.';
+  $('#wishSays').textContent = star.says;
 }
 wish(0);
-sky.addEventListener('keydown', e => { const i = pins.indexOf(document.activeElement), wide = innerWidth > 900, m = wide ? { ArrowRight: 4, ArrowLeft: -4, ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }; if (i < 0 || !m[e.key]) return; e.preventDefault(); const n = clamp(i + m[e.key], 0, 31); pins[n].focus(); wish(n); });
-const lines = () => { const s = sky.querySelector('svg'), b = sky.getBoundingClientRect(); s.replaceChildren(); pins.forEach((p, i) => { if (i % 4 === 3) return; const c = [p, pins[i + 1]].map(q => { const r = q.getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; }), l = document.createElementNS(NS, 'line'); c.forEach(([x, y], k) => { l.setAttribute('x' + (k + 1), x); l.setAttribute('y' + (k + 1), y); }); s.append(l); }); };
-
+sky.addEventListener('keydown', e => {
+  const i = pins.indexOf(e.target);
+  if (i < 0) return;
+  const row = e.target.parentElement;
+  const rows = [...sky.querySelectorAll('.chart')];
+  let next;
+  if (e.key === 'ArrowRight') next = pins[(i + 1) % pins.length];
+  else if (e.key === 'ArrowLeft') next = pins[(i + pins.length - 1) % pins.length];
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const other = rows[rows.indexOf(row) + (e.key === 'ArrowUp' ? -1 : 1)];
+    if (other) {
+      const options = other.querySelectorAll('button');
+      next = options[Math.min(options.length - 1, [...row.querySelectorAll('button')].indexOf(e.target))];
+    }
+  } else return;
+  e.preventDefault();
+  if (next) { next.focus(); wish(pins.indexOf(next)); }
+});
+function lines() {
+  const s = sky.querySelector('svg'), box = sky.getBoundingClientRect();
+  s.replaceChildren();
+  for (const pin of pins) {
+    if (!pin.nextElementSibling) continue;
+    const line = document.createElementNS(NS, 'line');
+    [pin, pin.nextElementSibling].forEach((el, k) => {
+      const r = el.getBoundingClientRect();
+      line.setAttribute('x' + (k + 1), r.left + r.width / 2 - box.left);
+      line.setAttribute('y' + (k + 1), r.top + r.height / 2 - box.top);
+    });
+    s.append(line);
+  }
+}
 sheets(); edges();
 
 /* ---------- layout: which size belongs to which scroll position ---------- */
@@ -89,7 +110,7 @@ function measure() {
   }
   stops[0].p = 0; stops.at(-1).p = Math.min(stops.at(-1).p, root.scrollHeight - H);
   letters.forEach(l => l.style.transform = 'none'); const y = scrollY; spots = letters.map(l => { const r = l.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + y, r.width]; });
-  papers = $$('.paper').map(e => [e.offsetTop - 40, e.offsetTop + e.offsetHeight + 40]); quiet = ['#video', '#shots', '#more', '#stars', '#get', '#end'].map(q => { const e = $(q); return [e.offsetTop - H * .55, e.offsetTop + e.offsetHeight - H * .45]; });
+  papers = $$('.paper').map(e => [e.offsetTop - 40, e.offsetTop + e.offsetHeight + 40]); quiet = ['#video', '#first-roll', '#more', '#stars', '#end'].map(q => { const e = $(q); return [e.offsetTop - H * .55, e.offsetTop + e.offsetHeight - H * .45]; });
   lines();
 }
 let papers = [], quiet = [];
@@ -151,7 +172,8 @@ try { best = +localStorage.getItem('grand-katamari-best') || 0; } catch { }
 const say = (text, t = performance.now() / 1000, len = 2) => { sayText = text; sayUntil = t + len; };
 const CHEER = [[.9, 'Round! We approve of round.'], [3.6, 'Big enough for cars. Oh dear.'], [24, 'We can see you from Our throne.'], [1000, 'Look at you. Nearly a moon.'], [1e6, 'We have always wanted siblings.']];
 function start(e) {
-  if (!world) { $('#shots').scrollIntoView(); return; }
+  if (!world) { $('#video').scrollIntoView(); return; }
+  video.pause();
   opener = e?.currentTarget || opener; keys.clear(); hold.id = null; $('#stick').style.display = 'none';
   toy = new Toy((what, f) => {
     if (what === 'go') { $('#how').classList.add('gone'); sound.play('slam', 1, .4); }

@@ -1,6 +1,6 @@
 # Grand Katamari 舞踏会
 
-**[Open the site](https://thehillbeyondthisone.github.io/grand-katamari/)**
+**[Open the site](https://thehillbeyondthisone.github.io/grand-katamari/)** · [Watch gameplay](https://thehillbeyondthisone.github.io/grand-katamari/#video) · [Your first roll](https://thehillbeyondthisone.github.io/grand-katamari/#first-roll) · [The seven stars](https://thehillbeyondthisone.github.io/grand-katamari/#stars)
 
 [![King Sol shouts the title Grand Katamari through a rainbow above a beach ball](art/share.jpg)](https://thehillbeyondthisone.github.io/grand-katamari/)
 

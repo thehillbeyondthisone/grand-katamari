@@ -1,4 +1,6 @@
 import { TAU, clamp, mix, smooth, rnd, axis, mul3, app, flip, unit, stand, pick, LEONIDA } from './gl.js';
+import { CHARTS } from './stars.js';
+const starCells = CHARTS.flatMap(chart => chart.stars.map(star => star.cell));
 
 export const START = .1, END = 1.2e7, LAST = Math.log(END / START);
 export const sizeAt = s => START * Math.exp(s), spotOf = d => Math.log(d / START);
@@ -26,7 +28,7 @@ for (let i = 0; i < LAST * 9 + 14; i++) {
   const s = (i + rnd(i + 5)) / 9 - .5, big = rnd(i + 61), q = .4 + big * big * 1.7, side = i % 2 ? 1 : -1, l = side * (2.2 + q * .9 + rnd(i + 12) * 7);
   const d = sizeAt(s), item = { s, q, l, spin: rnd(i + 3) * TAU, find: pick(q * d, rnd(i + 55)) };
   if (d > .5 && d < 90 && i % 3 === 0) item.find = { model: 'palm' }, item.q = 1 + big * .9;
-  else if (i % 7 === 3 && (d < 60 || d > 2e4)) item.card = d < 60 ? (i % 2 ? 'rice' : 'radish') : 'stars', item.cell = i % 32, item.q = d < 60 ? .55 : 1.1 + big;
+  else if (i % 7 === 3 && (d < 60 || d > 2e4)) item.card = d < 60 ? (i % 2 ? 'rice' : 'radish') : 'stars', item.cell = starCells[Math.floor(i / 7) % starCells.length], item.q = d < 60 ? .55 : 1.1 + big;
   scenery.push(item);
 }
 export const honk = trail.find(t => t.find.model === 'car' || t.find.model === 'cab').s;
