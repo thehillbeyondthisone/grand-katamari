@@ -13,7 +13,7 @@ This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode.
 
 [![Watch Motor Sun gameplay. The Katamari rolls up parked cars on a city street.](media/preview.webp)](https://thehillbeyondthisone.github.io/grand-katamari/media/Gameplay-720p.mp4)
 
-[▶ Watch gameplay (0:59, 720p)](https://thehillbeyondthisone.github.io/grand-katamari/media/Gameplay-720p.mp4) · [Watch in 1080p on KCTV](https://thehillbeyondthisone.github.io/grand-katamari/#video)
+[▶ Watch gameplay](https://thehillbeyondthisone.github.io/grand-katamari/#video)
 
 ## Credits
 
