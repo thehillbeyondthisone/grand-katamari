@@ -1,4 +1,4 @@
-# Grand Katamari website
+# Grand Katamari 舞踏会
 
 **[Open the site](https://thehillbeyondthisone.github.io/grand-katamari/)**
 
