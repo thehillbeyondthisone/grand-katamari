@@ -49,7 +49,7 @@ const starling = i => cell(make('span', { className: 'star' }), i), pic = n => m
     box.dataset.edge = 'ripple 34 3 26'; li.append(make('img', { className: 'hand', src: 'art/hand.webp', alt: '' }), box, make('p', { textContent: s.caption || '' })); $('#wall').append(li);
   });
   $('#big button').onclick = () => $('#big').close(); $('#big').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
-  const go = media.download ? make('a', { className: 'go', href: media.download }) : make('span', { className: 'go wait' }); go.dataset.edge = 'ripple 30 3 28'; go.append(make('span', { textContent: media.download ? 'Download the mod' : 'Download coming soon' })); $('#download').append(go);
+  const go = media.download ? make('a', { className: 'go', href: media.download }) : make('span', { className: 'go wait' }); go.dataset.edge = 'ripple 30 3 28'; go.append(make('span', { textContent: media.download ? 'Download ZIP' : 'Download coming soon' })); $('#download').append(go);
 }
 
 /* ---------- the 32 stars ---------- */
@@ -63,7 +63,7 @@ const clock = s => s < 100 ? `${s} seconds` : `${Math.floor(s / 60)} min ${s % 6
 function wish(i) {
   const [name, goal, gold, limit, says] = STARS[i];
   pins.forEach((p, k) => p.setAttribute('aria-pressed', k === i)); cell($('#wishStar'), i);
-  $('#wishName').textContent = name; $('#wishGoal').textContent = goal; $('#wishTime').textContent = `Gold under ${clock(gold)}` + (limit ? `. Time’s up at ${clock(limit)}` : ''); $('#wishSays').textContent = says;
+  $('#wishName').textContent = name; $('#wishGoal').textContent = goal; $('#wishTime').textContent = `Gold in ${clock(gold)} or less · ` + (limit ? `${clock(limit)} limit` : 'No time limit'); $('#wishSays').textContent = says;
 }
 wish(0);
 sky.addEventListener('keydown', e => { const i = pins.indexOf(document.activeElement), wide = innerWidth > 900, m = wide ? { ArrowRight: 4, ArrowLeft: -4, ArrowDown: 1, ArrowUp: -1 } : { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }; if (i < 0 || !m[e.key]) return; e.preventDefault(); const n = clamp(i + m[e.key], 0, 31); pins[n].focus(); wish(n); });

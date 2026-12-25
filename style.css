@@ -135,7 +135,9 @@ dialog button[data-edge]{--fill:var(--sun);--ink:5;position:absolute;right:14px;
 .bill li{display:grid;grid-template-columns:52px 1fr auto;column-gap:14px;align-items:baseline;padding:9px 0}
 .bill li::before{content:'';grid-row:span 2;align-self:center;width:52px;height:52px;background:url(art/goods.webp) 0 0/800% 500% no-repeat;background-position:var(--p)}
 .bill li b{font:400 20px/1.2 var(--pop)}.bill li em{font:400 23px/1 var(--pop);color:#c8321f;white-space:nowrap}.bill li span{grid-column:2/4;font-size:16px;line-height:1.42}
-.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;color:#c8321f;font-size:20px}.sum b{font:400 clamp(26px,4vw,38px)/1 var(--pop);white-space:nowrap}
+.bill li span{overflow-wrap:anywhere}
+.sum b{flex-shrink:0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;color:#c8321f;font-size:18px;line-height:1.2;margin-bottom:14px}.sum b{font:400 clamp(23px,3vw,34px)/1 var(--pop);white-space:nowrap}
 
 /* star atlas */
 .sky{display:grid;grid-template-columns:repeat(8,1fr);position:relative;margin:34px 0 20px;gap:4px}
@@ -151,12 +153,17 @@ dialog button[data-edge]{--fill:var(--sun);--ink:5;position:absolute;right:14px;
 .wish blockquote{margin:0;display:flex;align-items:center;gap:14px}.wish blockquote img{width:112px;flex:none}
 .wish blockquote p{background:linear-gradient(#f2503b 0 16.6%,#ff9a2e 0 33.3%,#ffe04a 0 50%,#fff5d8 0 66.6%,#3d8fe0 0 83.3%,#8a5bd6 0);border:6px solid var(--plum);border-radius:8px 30px 30px 8px;padding:14px 18px;font:400 18px/1.35 var(--pop);color:#fff;-webkit-text-stroke:6px var(--plum);paint-order:stroke fill;min-height:7.200em;display:grid;align-items:center}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+.two{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(30px,6vw,90px);row-gap:38px;align-items:start}
+.first-roll{grid-row:1/3}
+.two .ticket{margin-bottom:0}
+.ticket .release{font-weight:800;font-size:15px}
+.controls table{margin-bottom:22px}
+.controls h3:not(:first-child){margin-top:30px}
 .two h2{font-size:clamp(34px,5vw,60px)}
 .steps{counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 26px 78px;font-size:18px;min-height:78px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:54px;height:54px;display:grid;place-items:center;font:400 25px/1 var(--pop);color:#fff;border:5px solid var(--plum);border-radius:47% 53% 50% 50%/52% 48% 54% 46%;-webkit-text-stroke:6px var(--plum);paint-order:stroke fill;background:var(--red)}
-.steps li:nth-child(2)::before{background:var(--orange)}.steps li:nth-child(3)::before{background:#ffc81f}.steps li:nth-child(4)::before{background:var(--blue)}.steps li:nth-child(5)::before{background:var(--lilac)}
-.steps li:not(:last-child)::after{content:'';position:absolute;left:25px;top:50px;bottom:4px;border-left:5px dotted var(--plum)}
+.steps li:nth-child(2)::before{background:var(--orange)}.steps li:nth-child(3)::before{background:#ffc81f}.steps li:nth-child(4)::before{background:var(--blue)}.steps li:nth-child(5)::before{background:var(--lilac)}.steps li:nth-child(6)::before{background:var(--pink)}
+.steps li:not(:last-child)::after{content:'';position:absolute;left:30px;top:63px;bottom:8px;border-left:5px dotted var(--plum)}
 .care{background:#ffd9d2;border-radius:28px 22px 30px 24px;padding:20px 24px}
 .ticket{padding:34px 36px;margin-bottom:46px}.ticket li{padding:5px 0 5px 30px;position:relative}.ticket li::before{content:'';position:absolute;left:0;top:11px;width:18px;height:18px;background:url(art/glint.webp) center/contain no-repeat;scale:1.5}
 #download{margin-top:22px}
@@ -192,7 +199,7 @@ footer.paper{padding:80px var(--gut) 50px}
 
 @media(max-width:1180px){.playing .toast{bottom:84px}.slip{display:none}.playing .slip{display:block;scale:.8;transform-origin:100% 0;right:10px;top:4px;animation:none}}
 @media(max-width:900px){
-  .two{grid-template-columns:1fr}.line{grid-template-columns:1fr 1fr}.line li,.line li:nth-child(n){grid-column:auto}
+  .two{grid-template-columns:1fr;grid-template-rows:auto}.first-roll{grid-row:auto}.two .ticket{grid-row:1}.line{grid-template-columns:1fr 1fr}.line li,.line li:nth-child(n){grid-column:auto}
   .wish{grid-template-columns:120px 1fr}.wish>.star{width:120px}.wish blockquote{grid-column:1/3}.wish blockquote p{flex:1;min-height:0}
   .sky{grid-template-columns:1fr;gap:0}.sky .chart{display:grid;grid-template-columns:92px repeat(4,1fr);align-items:center}.sky h3{text-align:left;place-items:center start}.sky button{width:min(100%,96px);translate:0 calc(var(--o)*.28px)}
   .side{align-items:flex-end;min-height:170vh;padding-bottom:12vh}
@@ -212,8 +219,18 @@ footer.paper{padding:80px var(--gut) 50px}
   footer .wrap{grid-template-columns:1fr;gap:12px}
   .parade img{height:76px;animation-duration:26s;animation-delay:calc(var(--n)*-5.2s)}.parade img:nth-child(n+6){display:none}.sum{font-size:17px}.bill li{grid-template-columns:42px 1fr auto}.bill li::before{width:42px;height:42px}
   .playing header{bottom:14px;left:12px}#quit{left:70px;bottom:15px}.tally{padding:88px 22px 26px}.tally>img{width:150px;top:-74px}
-  .steps li{padding-left:66px;font-size:17px}
+  .steps li{padding-left:60px;font-size:17px}
+  .steps li::before{width:38px;height:38px;font-size:21px}
+  .steps li:not(:last-child)::after{left:22px;top:49px}
   td,th{padding-right:6px;font-size:15px}
+}
+@media(max-width:480px){
+  .bill li{grid-template-columns:34px 1fr auto;column-gap:9px;row-gap:4px}
+  .bill li::before{width:34px;height:34px;align-self:start}
+  .bill li b{font-size:clamp(15px,4.2vw,19px)}.bill li em{font-size:clamp(17px,4.6vw,21px)}
+  .bill li span{font-size:15px}.bill h2{font-size:clamp(22px,6.5vw,27px)}
+  .sum{font-size:14px;align-items:center}.sum b{font-size:clamp(19px,5.6vw,24px)}
+  .ticket{padding:30px 24px}.ticket h3{font-size:21px}
 }
 @media(max-height:720px) and (min-width:721px){.pitch{padding:20px 30px}.pitch .row{margin-top:14px}}
 @media(max-width:720px) and (max-height:720px){#tallyTop{display:none}.tally{padding-top:64px}.tally>img{width:120px;top:-60px}.tally .row{gap:10px;margin-top:12px}}

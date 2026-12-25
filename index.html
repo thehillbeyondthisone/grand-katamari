@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grand Katamari</title>
-<meta name="description" content="A rolling game inside GTA VI Story Mode. Start at 10 cm with a cowrie shell and keep going until the sky runs out. Scroll the page to roll the ball.">
+<meta name="description" content="Download Grand Katamari v0.11.1 for GTA VI Story Mode. Roll up street finds, passengers and parked cars across Leonida. Choose from 32 stars or play Free Roll.">
 <meta name="theme-color" content="#7fdccb">
 <link rel="canonical" href="https://thehillbeyondthisone.github.io/grand-katamari/">
 <meta property="og:type" content="website">
@@ -63,8 +63,8 @@
   <section class="side" id="what" data-d=".28 .5" data-x=".42" data-y="-.12" data-turn=".75">
     <div class="note" data-edge="cloud 44">
       <h2>Start with whatever fits</h2>
-      <p>Pick a patch of pavement, choose a star and push. A drink cup leads to a traffic cone. At <b>3.60 metres</b>, that empty car across the street starts looking pretty good.</p>
-      <p>On the street you roll through GTA VI itself and pick up real props, passengers and parked cars. <b>Pocket Coast</b> starts smaller, at 10 cm with a cowrie shell.</p>
+      <p>Pick a star and help the little roller push a beach ball down a GTA VI street. Start with a drink cup. At <b>2.40 m</b> you can pick up passengers. At <b>3.60 m</b> you can take the car, too.</p>
+      <p>Prefer to wander? On the Star Chart, press <kbd>F</kbd> for <b>Free Roll</b> or <kbd>V</kbd> for <b>Pocket Coast</b>. That one starts at 10 cm in a miniature world. Neither has a clock to beat.</p>
     </div>
   </section>
 
@@ -97,17 +97,19 @@
   <section class="side" id="more" data-d="460 900" data-x=".42" data-y="-.12" data-turn=".7">
     <div class="bill" data-edge="receipt">
       <h2>KATAMARI MART</h2>
-      <p class="sub">What’s in the bag</p>
+      <p class="sub">Grand Katamari · v0.11.1</p>
       <ul>
-        <li style="--i:34"><b>Stars to light</b><em>32</em><span>Eight charts, from Low Tide to Eclipse. King Sol asks for every one.</span></li>
-        <li style="--i:3"><b>Street finds</b><em>416</em><span>Gamepads, jukeboxes, chess pieces and lobster traps, from GTA’s own props.</span></li>
-        <li style="--i:15"><b>Album entries</b><em>504</em><span>Coffee cups, garden gnomes, lighthouses, spiral galaxies.</span></li>
-        <li style="--i:26"><b>Model Coast targets</b><em>200</em><span>At 6 m, take off from the street into a hand-built world of miniature jets, bridges and islands.</span></li>
-        <li style="--i:20"><b>Districts</b><em>6</em><span>Sun Beach, Metro, Backyards, Dockworks, Departures and Glades.</span></li>
-        <li style="--i:33"><b>Planets</b><em>1 a roll</em><span>Finish a roll, then land on a world made from your haul and walk around.</span></li>
-        <li style="--i:9"><b>Your own music</b><em>8 tracks</em><span>Drop in WAV files and Grand Katamari FM plays them while you roll.</span></li>
+        <li style="--i:34"><b>Stars to light</b><em>32</em><span>Eight charts, four stars each. All 32 have gold times. Only eight have deadlines.</span></li>
+        <li style="--i:3"><b>Street item types</b><em>416</em><span>Trails draw from 1,193 possible GTA models. All seven versions of Sprunk count as one kind.</span></li>
+        <li style="--i:20"><b>Districts</b><em>6</em><span>Sun Beach, Metro, Backyards, Dockworks, Departures and Glades. Leave the trail on Auto to mix them.</span></li>
+        <li style="--i:36"><b>District souvenirs</b><em>216</em><span>Pocket Coast has 36 per district, from cowrie shells to garden gnomes.</span></li>
+        <li style="--i:26"><b>Landmarks</b><em>200</em><span>Model Coast has 20 size bands with 10 landmarks each, from buses to spiral galaxies.</span></li>
+        <li style="--i:21"><b>Album entries</b><em>504</em><span>216 souvenirs, 200 landmarks, 24 everyday finds, 32 star trophies, 24 district awards and 8 secrets.</span></li>
+        <li style="--i:33"><b>Saved planets</b><em>1 per roll</em><span>Finish a regular roll with at least one find. Press P on the chart to visit your haul, then Enter to land.</span></li>
+        <li style="--i:9"><b>Rolling tracks</b><em>8 slots</em><span>Add your own 01.wav through 08.wav in plugins/KLB/Music. Intro.wav plays on the chart.</span></li>
       </ul>
-      <p class="sum">LARGEST BALL <b>16,000 km</b></p>
+      <p class="sum">STREET LIMIT <b>16 m</b></p>
+      <p class="sum">MODEL COAST LIMIT <b>16,000 km</b></p>
       <p class="sub">No returns. The palm trees are attached now.</p>
     </div>
   </section>
@@ -115,7 +117,7 @@
   <section class="paper night" id="stars" data-d="1000 2600">
     <div class="wrap">
       <h2>32 stars are missing</h2>
-      <p class="lead">King Sol sneezed. Choose one and he’ll tell you what he wants in the sky instead.</p>
+      <p class="lead">King Sol sneezed. Pick a star to see what he wants back in the sky. Start with any of the four on Low Tide.</p>
       <div class="sky" id="sky"><svg aria-hidden="true"></svg></div>
       <div class="wish" id="wish" data-edge="cloud 40" aria-live="polite">
         <span class="star" id="wishStar" aria-hidden="true"></span>
@@ -129,42 +131,56 @@
 
   <section class="paper cream" id="get" data-d="50000 90000">
     <div class="wrap two">
-      <div>
+      <div class="first-roll">
         <h2>Your first roll</h2>
         <ol class="steps">
-          <li><span>Use a separate offline Story Mode save and back it up. Close GTA and its launcher.</span></li>
-          <li><span>Copy the <code>plugins</code> and <code>scripts</code> folders into the folder with <code>vise_core.dll</code>.</span></li>
-          <li><span>On foot in free roam, open your in-game phone and choose <b>Grand Katamari</b>. Look for the sun in sunglasses.</span></li>
-          <li><span>Choose <b>Let's roll!</b> when King Sol asks, then select <b>Pico Star</b> on the Star Chart.</span></li>
-          <li><span>Roll at the smallest thing you can see. Pass 90 cm and 1.85 m on your way to 3.60 m.</span></li>
+          <li><b>Back up your save.</b> Use a separate offline Story Mode save. Close GTA and its launcher. If you’re upgrading, back up <code>plugins/KLB</code> for your planets, progress and music.</li>
+          <li><b>Install both folders.</b> Unzip the Windows download and merge <code>plugins</code> and <code>scripts</code> into the folder containing <code>vise_core.dll</code>. If iFruit Mods already manages Grand Katamari, use <b>switch 20</b> instead.</li>
+          <li><b>Find some open pavement.</b> In free roam, get out of the car. Open the phone (<kbd>N</kbd> in iFruit Play) and choose <b>Grand Katamari</b>, the sun in sunglasses. Full grid? Press Down on the bottom row.</li>
+          <li><b>Answer King Sol.</b> Choose <b>Let’s roll!</b> with <kbd>Enter</kbd> or controller <b>A</b>. The phone closes itself. For a shortcut, press <kbd>F1</kbd> with the phone and menus closed.</li>
+          <li><b>Pick Pico Star.</b> On the Low Tide chart, use <kbd>A</kbd> / <kbd>D</kbd> or the D-pad. Leave the trail on <b>Auto</b> and press <kbd>Enter</kbd> or controller <b>A</b> to start.</li>
+          <li><b>Grow to 3.60 m.</b> Roll with WASD or the left stick. Try cups first, bags and coolers at 90 cm, then furniture at 1.85 m. The flower shows your size. Pico Star has no deadline. Reach 3.60 m in 32 seconds or less for gold.</li>
         </ol>
-        <p class="care"><b>Before you save GTA,</b> leave the mod with <kbd>F1</kbd>. The game keeps running behind the chart, and a borrowed bench may not find its way home.</p>
+        <h3>Your first car</h3>
+        <p>At 3.60 m, look for the <b>PARKED</b> sign and aim for an empty car with the engine off. The first one gets a banner. Every car counts on the receipt, which shows your last five finds in the top right.</p>
+        <h3>Back on the chart</h3>
+        <p>Press <kbd>Backspace</kbd> or <b>View</b> to return to the chart. Open the album with <kbd>C</kbd> or <b>X</b>. To visit the planet you just made, press <kbd>P</kbd> or click the left stick, then press <kbd>Enter</kbd> or <b>A</b> to land.</p>
+        <p>Try a new trail with <kbd>B</kbd> or controller <b>Y</b>. For a 10 cm start in Pocket Coast, press <kbd>V</kbd> or click the right stick, then confirm.</p>
+        <p class="care"><b>Press <kbd>F1</kbd> to exit</b> before saving, switching characters or starting a mission. GTA keeps running behind the menus. Check the street before you save in case a borrowed object hasn’t returned.</p>
       </div>
-      <div>
-        <div class="ticket" data-edge="cloud 40">
-          <h3>You’ll need</h3>
+      <div class="ticket" data-edge="cloud 40">
+          <h3>Grand Katamari v0.11.1</h3>
           <ul>
             <li>GTA VI <b>1.0.2.1</b> on Windows x64</li>
             <li><a href="https://github.com/letilav0/VISE/releases/tag/v0.9.10">VISE</a> <b>0.9.9 or 0.9.10</b> with Luau and the DX12 overlay</li>
-            <li>A patch of open pavement</li>
+            <li>Offline Story Mode, on foot in free roam</li>
           </ul>
           <p id="download"></p>
-        </div>
-        <h3>Controls</h3>
+          <a class="release" href="https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.11.1">Release notes and checksum</a>
+      </div>
+      <div class="controls">
+        <h3>During a roll</h3>
         <table>
           <thead><tr><th scope="col">Do this</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Roll and turn</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <kbd>Q</kbd><kbd>E</kbd></td><td>Sticks</td></tr>
+            <tr><th scope="row">Roll</th><td>WASD</td><td>Left stick</td></tr>
+            <tr><th scope="row">Turn</th><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Right stick</td></tr>
             <tr><th scope="row">Dash</th><td><kbd>Space</kbd></td><td>A</td></tr>
             <tr><th scope="row">Brake</th><td><kbd>Shift</kbd></td><td>B</td></tr>
             <tr><th scope="row">Find the next thing</th><td><kbd>G</kbd></td><td>X</td></tr>
+            <tr><th scope="row">World finds only</th><td><kbd>O</kbd></td><td>LB</td></tr>
             <tr><th scope="row">Take off at 6 m</th><td><kbd>V</kbd></td><td>D-pad up</td></tr>
             <tr><th scope="row">Hide the display</th><td><kbd>H</kbd></td><td>D-pad down</td></tr>
             <tr><th scope="row">Open Roll Lab</th><td><kbd>K</kbd></td><td>RT</td></tr>
-            <tr><th scope="row">Back to the street</th><td><kbd>F1</kbd></td><td>B on the chart</td></tr>
+            <tr><th scope="row">Restart</th><td><kbd>R</kbd></td><td>Y</td></tr>
+            <tr><th scope="row">Back to chart</th><td><kbd>Backspace</kbd></td><td>View</td></tr>
+            <tr><th scope="row">Exit to GTA</th><td><kbd>F1</kbd></td><td>B on chart</td></tr>
           </tbody>
         </table>
-        <p>For twin sticks, choose <b>Controls → Katamari</b> in Roll Lab. Push together to roll, in opposite directions to spin. On a keyboard, use WASD and the arrow keys together.</p>
+        <p><b>Takeoff</b> opens Model Coast once you’ve finished any required street goals. Pocket Coast takes you there automatically at 6 m.</p>
+        <h3>Try both sticks</h3>
+        <p>Open Roll Lab with <kbd>K</kbd> or <b>RT</b>. Use WASD or the D-pad to change <b>Controls</b> from <b>Standard</b> to <b>Katamari</b>. Press the same button to resume.</p>
+        <p>Push together to roll. Push one forward and pull the other back to spin. Swap twice quickly to dash. Click both sticks or press <b>RB</b> to turn around. On a keyboard, use WASD and the arrows as your two sticks, and <b>Q + E</b> to turn around.</p>
       </div>
     </div>
   </section>
