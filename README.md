@@ -1,5 +1,7 @@
 # Grand Katamari 舞踏会
 
+![README views](https://komarev.com/ghpvc/?username=thehillbeyondthisone-grand-katamari&label=README%20views&color=8250df)
+
 **[Open the site](https://thehillbeyondthisone.github.io/grand-katamari/)**
 
 [![King Sol shouts the title Grand Katamari through a rainbow above a beach ball](art/share.jpg)](https://thehillbeyondthisone.github.io/grand-katamari/)
