@@ -118,6 +118,7 @@ main{display:block}
 .line li::before{content:'';position:absolute;left:50%;top:74px;height:52px;width:6px;margin-left:-3px;background:var(--plum)}
 .line .hand{position:absolute;left:50%;top:0;width:72px;translate:-50% 0}
 .shot{--ink:7;aspect-ratio:16/9;display:block;width:100%;border:0;background:none;padding:0;cursor:zoom-in;rotate:calc((var(--n) - 2.5)*.5deg)}
+.shot .pic>img{object-fit:contain;width:97%;margin:auto}
 .shot.empty{cursor:default}
 .line p{font-weight:800;margin:16px 6px 24px;line-height:1.35}
 .blank{position:absolute;inset:0;container-type:inline-size;overflow:hidden;background:repeating-conic-gradient(from 3deg at 50% 78%,var(--a) 0 6.43deg,var(--b) 6.43deg 12.86deg)}
