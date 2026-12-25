@@ -6,7 +6,7 @@
 
 This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode. Scroll the page and a beach ball grows from 10 cm to 12,000 km. Press Play for a 60-second roll in the browser.
 
-This repository holds the website only. The mod isn't here.
+**[Download Grand Katamari for Windows x64](https://github.com/thehillbeyondthisone/grand-katamari/releases/latest)**. Choose the Grand Katamari ZIP under Assets. The source archives contain the website.
 
 ## Add the video and screenshots
 
@@ -17,7 +17,7 @@ Edit [`media.js`](media.js). Empty entries show a placeholder.
 | `video` | A YouTube link, or a file such as `'media/trailer.mp4'` |
 | `poster` | Optional still for the video, such as `'media/trailer.jpg'` |
 | `download` | The public release link. While it's empty the button says "Download coming soon" |
-| `shots` | Six 16:9 images. Put them in `media/`, then fill in `src` and `alt` |
+| `shots` | Four widescreen images. Put them in `media/`, then fill in `src` and `alt` |
 
 A finished screenshot entry looks like this:
 
