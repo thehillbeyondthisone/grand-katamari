@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Katamari</title>
+<meta name="description" content="A rolling game inside GTA VI Story Mode. Start at 10 cm with a cowrie shell and keep going until the sky runs out. Scroll the page to roll the ball.">
+<meta name="theme-color" content="#7fdccb">
+<link rel="canonical" href="https://thehillbeyondthisone.github.io/grand-katamari/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grand Katamari">
+<meta property="og:description" content="How much of Leonida fits on a beach ball? A rolling game inside GTA VI Story Mode.">
+<meta property="og:url" content="https://thehillbeyondthisone.github.io/grand-katamari/">
+<meta property="og:image" content="https://thehillbeyondthisone.github.io/grand-katamari/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="King Sol, a beach ball sun with a sandcastle crown, shouts the title Grand Katamari through a rainbow">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="art/icon.png">
+<link rel="apple-touch-icon" href="art/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Mochiy+Pop+One&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="art/title.webp">
+<script src="media.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#what">Skip to the page</a>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div class="hud" aria-hidden="true">
+  <div class="bloom"><svg id="bloom" viewBox="-100 -100 200 200"></svg><b id="size">10 cm</b><span id="band" data-edge="ripple 18 2 16"><i>Pocket change</i></span></div>
+  <div class="slip" data-edge="receipt"><strong>KATAMARI MART</strong><small>Thank you for rolling</small><ol id="lines"></ol><p>FINDS <b id="finds">0</b></p></div>
+  <div class="clock" id="clock"><svg viewBox="-60 -60 120 120"></svg><b>60</b></div>
+</div>
+
+<header>
+  <nav aria-label="Page">
+    <a href="#video">Video</a><a href="#shots">Screenshots</a><a href="#stars">Stars</a><a href="#get">Get it</a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Sound effects"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8h6l8 7V5l-8 7z"/><path class="on" d="M22 11q4 5 0 10M25.500 7.500q7 8.500 0 17"/><path class="off" d="M22.500 12l7 8m0-8l-7 8"/></svg></button>
+  <button class="go small" type="button" data-play data-edge="ripple 24 2.500 22"><span>Play</span></button>
+</header>
+
+<main>
+  <section class="hero" id="top" data-d=".1 .2" data-x=".42" data-y="-.36" data-zoom="1.12" data-turn=".5">
+    <div class="shout">
+      <svg id="rainbow" aria-hidden="true"></svg>
+      <div class="rays" aria-hidden="true"></div>
+      <img id="king" src="art/king-2.webp" width="720" height="720" alt="King Sol, a beach ball sun with sunglasses, a sandcastle crown and a sea foam beard, shouting a rainbow">
+      <h1 id="title"><span class="vh">Grand Katamari</span></h1>
+      <img class="beads" src="art/beads.webp" width="1280" height="192" alt="グランドカタマリ" lang="ja">
+    </div>
+    <div class="pitch" data-edge="cloud 40">
+      <p class="lead">How much of Leonida fits on a beach ball?</p>
+      <p>A rolling game inside GTA VI Story Mode. Scroll down and find out.</p>
+      <div class="row"><button class="go" type="button" data-play data-edge="ripple 30 3 28"><span>Have a little roll</span></button><a class="go alt" href="#get" data-edge="ripple 30 3 28"><span>Get the mod</span></a></div>
+    </div>
+  </section>
+
+  <section class="side" id="what" data-d=".28 .5" data-x=".42" data-y="-.12" data-turn=".75">
+    <div class="note" data-edge="cloud 44">
+      <h2>Start with whatever fits</h2>
+      <p>Pick a patch of pavement, choose a star and push. A drink cup leads to a traffic cone. At <b>3.60 metres</b>, that empty car across the street starts looking pretty good.</p>
+      <p>On the street you roll through GTA VI itself and pick up real props, passengers and parked cars. <b>Pocket Coast</b> starts smaller, at 10 cm with a cowrie shell.</p>
+    </div>
+  </section>
+
+  <div class="runway" data-d=".55 1.05" data-turn="-.35"></div>
+
+  <section class="tele" id="video" data-d="1.1 1.6" data-y="-.5">
+    <h2 class="vh">Gameplay video</h2>
+    <div class="set">
+      <svg class="horns" viewBox="0 0 300 110" aria-hidden="true"><path d="M150 112L62 14M150 112L246 22"/><circle cx="62" cy="14" r="12"/><circle cx="246" cy="22" r="12"/></svg>
+      <div class="tv" data-edge="ripple 46 4 60">
+        <div class="tube" data-edge="ripple 40 3 40"><div class="pic" id="tube"></div></div>
+        <p class="plate"><b>KCTV</b><span>Your finds, passengers and parked cars, as they happen</span></p>
+      </div>
+      <i class="feet" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <div class="runway long" data-d="1.7 9.5"></div>
+
+  <section class="paper cream" id="shots" data-d="10 13">
+    <div class="wrap">
+      <h2>Postcards from the pile</h2>
+      <p class="lead">One ball, several parking lots.</p>
+      <ul class="line" id="wall"></ul>
+    </div>
+  </section>
+
+  <div class="runway long" data-d="14 420" data-turn="-.3"></div>
+
+  <section class="side" id="more" data-d="460 900" data-x=".42" data-y="-.12" data-turn=".7">
+    <div class="bill" data-edge="receipt">
+      <h2>KATAMARI MART</h2>
+      <p class="sub">What’s in the bag</p>
+      <ul>
+        <li style="--i:34"><b>Stars to light</b><em>32</em><span>Eight charts, from Low Tide to Eclipse. King Sol asks for every one.</span></li>
+        <li style="--i:15"><b>Album entries</b><em>504</em><span>Coffee cups, garden gnomes, lighthouses, spiral galaxies.</span></li>
+        <li style="--i:26"><b>Model Coast targets</b><em>200</em><span>At 6 m, take off from the street into a hand-built world of miniature jets, bridges and islands.</span></li>
+        <li style="--i:20"><b>Districts</b><em>6</em><span>Sun Beach, Metro, Backyards, Dockworks, Departures and Glades.</span></li>
+        <li style="--i:33"><b>Planets</b><em>1 a roll</em><span>Finish a roll, then land on a world made from your haul and walk around.</span></li>
+        <li style="--i:9"><b>Your own music</b><em>8 tracks</em><span>Drop in WAV files and Grand Katamari FM plays them while you roll.</span></li>
+      </ul>
+      <p class="sum">LARGEST BALL <b>16,000 km</b></p>
+      <p class="sub">No returns. The palm trees are attached now.</p>
+    </div>
+  </section>
+
+  <section class="paper night" id="stars" data-d="1000 2600">
+    <div class="wrap">
+      <h2>32 stars are missing</h2>
+      <p class="lead">King Sol sneezed. Choose one and he’ll tell you what he wants in the sky instead.</p>
+      <div class="sky" id="sky"><svg aria-hidden="true"></svg></div>
+      <div class="wish" id="wish" data-edge="cloud 40" aria-live="polite">
+        <span class="star" id="wishStar" aria-hidden="true"></span>
+        <div><h3 id="wishName"></h3><p class="goal" id="wishGoal"></p><p class="time" id="wishTime"></p></div>
+        <blockquote><img src="art/king-1.webp" width="720" height="720" alt="King Sol says" loading="lazy"><p id="wishSays"></p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <div class="runway long" data-d="3000 40000"></div>
+
+  <section class="paper cream" id="get" data-d="50000 90000">
+    <div class="wrap two">
+      <div>
+        <h2>Your first roll</h2>
+        <ol class="steps">
+          <li><span>Use a separate offline Story Mode save and back it up. Close GTA and its launcher.</span></li>
+          <li><span>Copy the <code>plugins</code> and <code>scripts</code> folders into the folder with <code>vise_core.dll</code>.</span></li>
+          <li><span>On foot in free roam, open your in-game phone and choose <b>Grand Katamari</b>. Look for the sun in sunglasses.</span></li>
+          <li><span>Put the phone away to open the Star Chart. Choose <b>Pico Star</b>.</span></li>
+          <li><span>Roll at the smallest thing you can see. Pass 90 cm and 1.85 m on your way to 3.60 m.</span></li>
+        </ol>
+        <p class="care"><b>Before you save GTA,</b> leave the mod with <kbd>F1</kbd>. The game keeps running behind the chart, and a borrowed bench may not find its way home.</p>
+      </div>
+      <div>
+        <div class="ticket" data-edge="cloud 40">
+          <h3>You’ll need</h3>
+          <ul>
+            <li>GTA VI <b>1.0.2.1</b> on Windows x64</li>
+            <li><a href="https://github.com/letilav0/VISE/releases/tag/v0.9.10">VISE</a> <b>0.9.9 or 0.9.10</b> with Luau and the DX12 overlay</li>
+            <li>A patch of open pavement</li>
+          </ul>
+          <p id="download"></p>
+        </div>
+        <h3>Controls</h3>
+        <table>
+          <thead><tr><th scope="col">Do this</th><th scope="col">Keyboard</th><th scope="col">Controller</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Roll and turn</th><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <kbd>Q</kbd><kbd>E</kbd></td><td>Sticks</td></tr>
+            <tr><th scope="row">Dash</th><td><kbd>Space</kbd></td><td>A</td></tr>
+            <tr><th scope="row">Brake</th><td><kbd>Shift</kbd></td><td>B</td></tr>
+            <tr><th scope="row">Find the next thing</th><td><kbd>G</kbd></td><td>X</td></tr>
+            <tr><th scope="row">Take off at 6 m</th><td><kbd>V</kbd></td><td>D-pad up</td></tr>
+            <tr><th scope="row">Hide the display</th><td><kbd>H</kbd></td><td>D-pad down</td></tr>
+            <tr><th scope="row">Tune the physics</th><td><kbd>K</kbd></td><td>Keyboard only</td></tr>
+            <tr><th scope="row">Back to the street</th><td><kbd>F1</kbd></td><td>B on the chart</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="runway" data-d="120000 5000000"></div>
+
+  <section class="end" id="end" data-d="7000000 12000000" data-y="-.36" data-zoom="1.1">
+    <div class="note" data-edge="cloud 44">
+      <h2>12,000 km. Nicely round.</h2>
+      <p>You scrolled up <b id="endFinds">390</b> finds and most of the sky. Now try it with your hands on the ball.</p>
+      <div class="row"><button class="go" type="button" data-play data-edge="ripple 30 3 28"><span>Have a little roll</span></button><a class="go alt" href="#top" data-edge="ripple 30 3 28"><span>Unroll everything</span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="paper plum">
+  <div class="parade" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><b>Grand Katamari</b> is an independent fan project. It isn’t affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Bandai Namco Entertainment. Their names and trademarks belong to them. You need your own copy of GTA VI.</p>
+    <p>King Sol, the stars and everything else drawn here are original to the mod. <a href="https://github.com/thehillbeyondthisone/grand-katamari">Source for this site</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" aria-hidden="true"><svg></svg><img src="art/king-2.webp" width="720" height="720" alt=""><p></p></div>
+
+<div class="toy" id="toy" role="dialog" aria-modal="true" aria-label="Browser roll" hidden>
+  <p class="how" id="how" data-edge="cloud 40"><b>60 seconds. Get as big as you can.</b><span class="keys">Roll with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or the arrows. Dash with <kbd>Space</kbd>.</span><span class="touch">Drag anywhere to roll. Tap with a second finger to dash.</span><small>A toy made for this site. The mod runs inside GTA VI.</small></p>
+  <button class="go small" id="quit" type="button" data-edge="ripple 24 2.500 22"><span>Exit</span></button>
+  <div class="stick" id="stick"><i></i></div>
+  <div class="tally" id="tally" data-edge="receipt" hidden>
+    <img src="art/king-0.webp" width="720" height="720" alt="King Sol, pleased">
+    <h2 id="tallySize"></h2>
+    <p id="tallySays"></p>
+    <ul id="tallyBest"></ul>
+    <p class="sum">FINDS <b id="tallyFinds"></b></p>
+    <p class="sub" id="tallyTop"></p>
+    <div class="row"><button class="go" id="again" type="button" data-edge="ripple 30 3 28"><span>Roll again</span></button><button class="go alt" id="leave" type="button" data-edge="ripple 30 3 28"><span>Back to the page</span></button></div>
+  </div>
+</div>
+<dialog id="big"><button type="button" aria-label="Close" data-edge="ripple 24 2.500 22"><span>Close</span></button><img alt=""><p></p></dialog>
+<noscript><style>.hud,.runway,#toy,#toast{display:none}</style></noscript>
+</body>
+</html>
