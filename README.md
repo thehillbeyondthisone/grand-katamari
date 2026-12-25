@@ -20,3 +20,5 @@ This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode.
 Grand Katamari is an independent fan project. It isn't affiliated with or endorsed by Rockstar Games, Take-Two Interactive or Bandai Namco Entertainment. Their names and trademarks belong to them.
 
 Lettering uses [Mochiy Pop One](https://fonts.google.com/specimen/Mochiy+Pop+One) and [M PLUS Rounded 1c](https://fonts.google.com/specimen/M+PLUS+Rounded+1c), both under the SIL Open Font License.
+
+@royalewithcheese
