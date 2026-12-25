@@ -4,11 +4,10 @@
 
 [![King Sol shouts the title Grand Katamari through a rainbow above a beach ball](art/share.jpg)](https://thehillbeyondthisone.github.io/grand-katamari/)
 
-This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode. Scroll the page and a beach ball grows from 10 cm to 12,000 km. Press Play for a 60-second roll in the browser.
+This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode. Scroll the page and a beach ball grows from 10 cm to 12,000 km (full size to be implemented)
 
 **[Download Grand Katamari v0.12.1 for Windows x64](https://github.com/thehillbeyondthisone/grand-katamari/releases/download/v0.12.1/Grand-Katamari-0.12.1-win64.zip)** · [Release notes and checksum](https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.12.1)
 
-Street trails are 10% denser. Roll over items knocked loose in a crash to recover lost size. Use the D-pad or left stick to choose an answer on the start and exit screens, then press **A** to confirm.
 
 ## Motor Sun gameplay
 
