@@ -19,7 +19,7 @@ $$('.bill li').forEach(li => { const i = +li.style.getPropertyValue('--i'); li.s
 for (let i = 0; i < 10; i++) { const m = make('img', { src: `art/${i % 2 ? 'rice' : 'radish'}.webp`, alt: '' }); m.style.setProperty('--n', i); $('.parade').append(m); }
 
 const video = make('video', {
-  src: media.video, controls: true, playsInline: true, preload: 'metadata',
+  src: media.video, poster: 'media/motor-sun.jpg', controls: true, playsInline: true, preload: 'metadata',
   ariaLabel: 'Grand Katamari gameplay, from the phone launch to rolling up parked cars'
 });
 $('#tube').append(video);

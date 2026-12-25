@@ -8,6 +8,11 @@ This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode.
 
 **[Download Grand Katamari for Windows x64](https://github.com/thehillbeyondthisone/grand-katamari/releases/latest)**. Choose the Grand Katamari ZIP under Assets. The source archives contain the website.
 
+## Motor Sun gameplay
+
+[![Watch Motor Sun gameplay. The Katamari rolls up parked cars on a city street.](media/preview.webp)](https://thehillbeyondthisone.github.io/grand-katamari/media/Katamari.mp4)
+
+[▶ Watch the full video (1:01, 1080p)](https://thehillbeyondthisone.github.io/grand-katamari/media/Katamari.mp4) · [Watch on KCTV](https://thehillbeyondthisone.github.io/grand-katamari/#video)
 
 ## Credits
 
