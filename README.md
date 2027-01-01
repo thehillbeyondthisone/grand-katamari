@@ -20,11 +20,11 @@ Other rolls default to two sticks. To use the shop layout there too, open **Roll
 
 Use **GTA VI 1.0.2.1** and [VISE 1.2.1](https://github.com/letilav0/VISE/releases/tag/v1.2.1) with Luau, wallet support and the DX12 overlay. Back up a separate offline save and `plugins/KLB` before merging both folders from the ZIP. Keep your own tracks, saves and planets. The ZIP includes a fallback loop.
 
-## Motor Sun gameplay
+## New Year’s Day gameplay · 1:05
 
-[![Watch Motor Sun gameplay. The Katamari rolls up parked cars on a city street.](media/preview.webp)](https://thehillbeyondthisone.github.io/grand-katamari/media/Gameplay-720p.mp4)
+[![Watch the New Year’s Day roll through Leonida](media/new-year.webp)](https://thehillbeyondthisone.github.io/grand-katamari/#video)
 
-[▶ Watch gameplay](https://thehillbeyondthisone.github.io/grand-katamari/#video)
+[▶ Watch gameplay](https://thehillbeyondthisone.github.io/grand-katamari/#video) · [Download the original MP4](https://github.com/thehillbeyondthisone/grand-katamari/releases/download/v0.30.0/KataNewYear.mp4)
 
 ## Credits
 
