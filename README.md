@@ -1,5 +1,7 @@
 # Grand Katamari 舞踏会
 
+Happy New Year!! Let's roll up an amazing 2027!
+
 ![README views](https://komarev.com/ghpvc/?username=thehillbeyondthisone-grand-katamari&label=README%20views&color=8250df)
 
 **[Open the site](https://thehillbeyondthisone.github.io/grand-katamari/)**
@@ -13,8 +15,6 @@ This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode.
 ## New Year’s Day update · 2027
 
 https://github.com/user-attachments/assets/c4a7582d-23aa-4f77-ba99-c64e2f36a647
-
-[Watch in 1080p](https://thehillbeyondthisone.github.io/grand-katamari/#video) · [Download the original MP4](https://github.com/thehillbeyondthisone/grand-katamari/releases/download/v0.30.0/KataNewYear.mp4)
 
 Push both sticks forward to roll and match diagonals to curve. For left-stick movement and a right-stick camera, open **Roll Lab** with **RT** or **K** and choose **Controls → Standard**.
 
