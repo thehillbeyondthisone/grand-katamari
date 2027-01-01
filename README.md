@@ -8,10 +8,17 @@
 
 This is the website for Grand Katamari, a rolling game inside GTA VI Story Mode. Scroll the page and a beach ball grows from 10 cm to 12,000 km (full size to be implemented)
 
-**[Download Grand Katamari v0.12.2 for Windows x64](https://github.com/thehillbeyondthisone/grand-katamari/releases/download/v0.12.2/Grand-Katamari-0.12.2-win64.zip)** · [Release notes and checksum](https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.12.2)
+**[Download Grand Katamari v0.30.0 for Windows x64](https://github.com/thehillbeyondthisone/grand-katamari/releases/download/v0.30.0/Grand-Katamari-0.30.0-win64.zip)** · [Release notes and checksum](https://github.com/thehillbeyondthisone/grand-katamari/releases/tag/v0.30.0)
 
+## New Year’s Day 2027 · The Five-Finger Discount
 
-Large balls gain speed beyond 4.6 metres across. Four songs shuffle during rolls. Press **J** to skip or **I** to mute. Back up custom music before upgrading because the ZIP includes `Intro.wav` and `01.wav` through `04.wav`.
+On foot near a shop, open the Star Chart with **F1**, press **D-pad Down** or **H**, then confirm with **A** or **Enter**. In this alpha heist the **left stick rolls** and the **right stick controls the camera**. On a keyboard, use **WASD** to roll and **Q/E** to turn. Hold **LT** or **G** to sweep a shelf. Jump with **X** or **F** to reach the top row. Release the sweep and dash back through the entrance to keep 20% of your haul in your Story Mode wallet.
+
+![The Five-Finger Discount briefing with controller shortcuts on the Star Chart](media/five-finger-discount.png)
+
+Other rolls default to two sticks. To use the shop layout there too, open **Roll Lab** with **RT** or **K** and choose **Controls → Standard**.
+
+Use **GTA VI 1.0.2.1** and [VISE 1.2.1](https://github.com/letilav0/VISE/releases/tag/v1.2.1) with Luau, wallet support and the DX12 overlay. Back up a separate offline save and `plugins/KLB` before merging both folders from the ZIP. Keep your own tracks, saves and planets. The ZIP includes a fallback loop.
 
 ## Motor Sun gameplay
 
